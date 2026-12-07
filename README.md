@@ -32,6 +32,7 @@ La vitrine fonctionne sans base de données. Seules les pages `/regie` en ont be
 Autres commandes :
 
 ```bash
+npm test        # lance les tests
 npm run lint    # vérifie le code
 npm run build   # build de production
 ```

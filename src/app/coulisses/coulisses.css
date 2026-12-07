@@ -1,0 +1,257 @@
+.cl-mono {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+
+.cl-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding-top: 72px;
+  padding-bottom: 32px;
+}
+
+.cl-hero h1 {
+  font-size: clamp(40px, 6vw, 72px);
+  letter-spacing: -1.5px;
+  line-height: 1.02;
+  max-width: 900px;
+}
+
+.cl-section {
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+.cl-title {
+  font-size: 32px;
+  letter-spacing: -0.5px;
+  margin-bottom: 24px;
+}
+
+.cl-lead {
+  margin-bottom: 20px;
+  font-size: 17px;
+}
+
+/* Architecture : blocs reliés par des flèches */
+.cl-flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px;
+}
+
+.cl-flow li {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cl-flow li strong {
+  font-size: 17px;
+}
+
+.cl-flow li span:last-child {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.cl-flow li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -24px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #5c606a;
+  font-size: 20px;
+}
+
+/* Calcul + code */
+.cl-split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.cl-split-text {
+  flex: 1 1 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cl-split-text .cl-title {
+  margin-bottom: 8px;
+}
+
+.cl-split-text p {
+  color: var(--text-soft);
+  line-height: 1.6;
+  font-size: 17px;
+}
+
+.cl-split-text .card-link {
+  margin-top: 0;
+}
+
+.cl-code {
+  flex: 1 1 460px;
+  min-width: 0;
+  margin: 0;
+  padding: 24px;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+/* Tableau des choix */
+.cl-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.cl-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+}
+
+.cl-table th,
+.cl-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cl-table tr:last-child th,
+.cl-table tr:last-child td {
+  border-bottom: none;
+}
+
+.cl-table thead th {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--surface);
+}
+
+.cl-table tbody th {
+  width: 30%;
+  font-weight: 600;
+}
+
+.cl-table td {
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+
+/* Pipeline et méthode */
+.cl-pipeline,
+.cl-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.cl-pipeline li,
+.cl-steps li {
+  border-top: 2px solid var(--accent);
+  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cl-pipeline li strong,
+.cl-steps li strong {
+  font-size: 18px;
+}
+
+.cl-pipeline li span:last-child,
+.cl-steps li span:last-child {
+  color: var(--text-soft);
+  line-height: 1.55;
+  font-size: 15px;
+}
+
+/* Scores */
+.cl-scores {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.cl-scores li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text-soft);
+}
+
+.cl-score {
+  font-family: var(--font-display), sans-serif;
+  font-size: 32px;
+  color: var(--accent);
+}
+
+/* Prochaines étapes */
+.cl-next {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--text-soft);
+  font-size: 16px;
+}
+
+@media (max-width: 640px) {
+  .cl-hero {
+    padding-top: 40px;
+  }
+
+  .cl-title {
+    font-size: 28px;
+  }
+
+  .cl-flow {
+    gap: 28px;
+  }
+
+  .cl-flow li:not(:last-child)::after {
+    content: "↓";
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: -26px;
+    transform: translateX(-50%);
+  }
+}

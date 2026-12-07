@@ -11,10 +11,11 @@ export const profile = {
   intro:
     "Je suis Thomas, développeur full-stack React, Next.js et .NET. Je conçois et livre des sites et des applications SaaS, du cahier des charges au déploiement, avec l'IA dans mon flux de travail.",
   cvUrl: "/cv-thomas-vandecasteele.pdf", // dépose le PDF dans /public sous ce nom
+  repoUrl: "https://github.com/VANDECASTEELE-Thomas/portfolio",
   links: [
-    { label: "LinkedIn", href: "[URL LinkedIn]" },
-    { label: "GitHub", href: "[URL GitHub]" },
-    { label: "Malt", href: "[URL Malt]" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/thomas-vandecasteele-a8024b285/" },
+    { label: "GitHub", href: "https://github.com/VANDECASTEELE-Thomas" },
+    { label: "Malt", href: "https://www.malt.fr/profile/thomasvandecasteele1" },
   ],
 };
 

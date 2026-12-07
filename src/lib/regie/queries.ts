@@ -2,7 +2,7 @@ import "server-only";
 import { and, asc, eq, gte, ne } from "drizzle-orm";
 import { lineAvailability, reservedDuring, type ReservationLine } from "./availability";
 import { getDb } from "./db";
-import { daysUntil } from "./format";
+import { byCategoryThenName, compareFr, daysUntil } from "./format";
 import { equipment, eventEquipment, events, eventTechnicians, technicians, venues } from "./schema";
 import type {
   DashboardData,
@@ -21,7 +21,7 @@ type FullLine = ReservationLine & {
 
 /** Toutes les réservations de matériel des événements non annulés. */
 async function loadLines(): Promise<FullLine[]> {
-  return getDb()
+  const lines = await getDb()
     .select({
       id: eventEquipment.id,
       eventId: eventEquipment.eventId,
@@ -37,8 +37,9 @@ async function loadLines(): Promise<FullLine[]> {
     .from(eventEquipment)
     .innerJoin(events, eq(eventEquipment.eventId, events.id))
     .innerJoin(equipment, eq(eventEquipment.equipmentId, equipment.id))
-    .where(ne(events.status, "annule"))
-    .orderBy(asc(equipment.category), asc(equipment.name));
+    .where(ne(events.status, "annule"));
+  // Tri fait en JavaScript : PostgreSQL range « Câbles » après « Console » selon sa collation.
+  return lines.sort(byCategoryThenName);
 }
 
 function countMissing(eventId: number, lines: FullLine[]) {
@@ -111,9 +112,9 @@ export async function getEventDetail(id: number): Promise<EventDetail | null> {
       })
       .from(eventTechnicians)
       .innerJoin(technicians, eq(eventTechnicians.technicianId, technicians.id))
-      .where(eq(eventTechnicians.eventId, id))
-      .orderBy(asc(technicians.name)),
+      .where(eq(eventTechnicians.eventId, id)),
   ]);
+  team.sort((a, b) => compareFr(a.name, b.name));
 
   const gear = lines
     .filter((line) => line.eventId === id)
@@ -147,12 +148,10 @@ export async function getEventDetail(id: number): Promise<EventDetail | null> {
 /** Stock réservé sur une journée donnée (date au format AAAA-MM-JJ, heure de Paris). */
 export async function getStock(day: string): Promise<StockRow[]> {
   const [items, lines] = await Promise.all([
-    getDb()
-      .select()
-      .from(equipment)
-      .orderBy(asc(equipment.category), asc(equipment.name)),
+    getDb().select().from(equipment),
     loadLines(),
   ]);
+  items.sort((a, b) => byCategoryThenName(a, b));
   const startsAt = new Date(`${day}T00:00:00+01:00`);
   const endsAt = new Date(startsAt.getTime() + 86_400_000);
 
@@ -168,7 +167,7 @@ export async function getStock(day: string): Promise<StockRow[]> {
 export async function getTechnicians(): Promise<TechnicianRow[]> {
   const db = getDb();
   const [people, assignments] = await Promise.all([
-    db.select().from(technicians).orderBy(asc(technicians.name)),
+    db.select().from(technicians),
     db
       .select({
         technicianId: eventTechnicians.technicianId,
@@ -182,6 +181,8 @@ export async function getTechnicians(): Promise<TechnicianRow[]> {
       .where(and(ne(events.status, "annule"), gte(events.endsAt, new Date())))
       .orderBy(asc(events.startsAt)),
   ]);
+
+  people.sort((a, b) => compareFr(a.name, b.name));
 
   return people.map((person) => ({
     id: person.id,

@@ -63,3 +63,15 @@ export function initials(name: string) {
     .slice(0, 2)
     .toUpperCase();
 }
+
+/** Tri alphabétique français (les lettres accentuées sont rangées avec leur lettre de base). */
+const collator = new Intl.Collator("fr", { sensitivity: "base", numeric: true });
+
+export function compareFr(a: string, b: string) {
+  return collator.compare(a, b);
+}
+
+/** Trie par catégorie puis par nom, dans l'ordre alphabétique français. */
+export function byCategoryThenName<T extends { category: string; name: string }>(a: T, b: T) {
+  return compareFr(a.category, b.category) || compareFr(a.name, b.name);
+}
