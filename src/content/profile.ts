@@ -43,6 +43,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: "Groupe TH2",
+    image: "/projets/th2.jpg",
     kind: "Freelance · 2026",
     description:
       "Refonte de sites vitrines et d'applications SaaS, avec un développement assisté par IA.",
@@ -50,12 +51,14 @@ export const projects: Project[] = [
   },
   {
     name: "Mhikes",
+    image: "/projets/mhikes.jpg",
     kind: "Freelance · 2026",
     description: "Plateforme de création d'itinéraires GPS pour la randonnée.",
     stack: "React · Docker · Jira",
   },
   {
     name: "Solti",
+    image: "/projets/solti.jpg",
     kind: "Alternance · 2024 – 2025",
     description:
       "Applications SaaS de gestion de stock, du cahier des charges au déploiement.",
