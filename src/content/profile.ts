@@ -10,7 +10,7 @@ export const profile = {
   email: "vandecasteele.thomas667@gmail.com",
   intro:
     "Je suis Thomas, développeur full-stack React, Next.js et .NET. Je conçois et livre des sites et des applications SaaS, du cahier des charges au déploiement, avec l'IA dans mon flux de travail.",
-  cvUrl: "/cv-thomas-vandecasteele.pdf", // dépose le PDF dans /public sous ce nom
+  cvUrl: "/CV_Thomas_Vandecasteele_Developpeur_web.pdf", // fichier dans /public
   repoUrl: "https://github.com/VANDECASTEELE-Thomas/portfolio",
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/thomas-vandecasteele-a8024b285/" },
