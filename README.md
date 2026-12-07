@@ -1,99 +1,83 @@
 # Portfolio – Thomas Vandecasteele
 
-Site portfolio en Next.js (App Router, TypeScript), en trois parties :
+Développeur full-stack **React, Next.js et .NET**. Ce dépôt contient mon portfolio. C'est aussi une application complète, conçue, testée et déployée de bout en bout.
 
-- **Vitrine** (`/`) : présentation, projets clients, parcours, contact. **Faite.**
-- **Démo Régie** (`/regie`) : application SaaS de gestion pour prestataires techniques d'événements (Neon + Drizzle + Leaflet). **Faite (V1).**
-- **Coulisses** (`/coulisses`) : architecture, CI/CD, qualité, méthode de travail avec l'IA. *Page provisoire, à construire.*
+[LinkedIn](https://www.linkedin.com/in/thomas-vandecasteele-a8024b285/) · [GitHub](https://github.com/VANDECASTEELE-Thomas) · [Malt](https://www.malt.fr/profile/thomasvandecasteele1)
 
-## Lancer le projet en local
+## Ce que contient le site
 
-Prérequis : Node.js 20.9 ou plus récent, et un compte gratuit sur https://neon.tech.
+| Page | Rôle |
+| --- | --- |
+| **Vitrine** (`/`) | Présentation, projets clients, parcours et contact. |
+| **Démo Régie** (`/regie`) | Application SaaS de gestion pour les prestataires techniques d'événements : planning, matériel, équipes et trajets. |
+| **Coulisses** (`/coulisses`) | Architecture, choix techniques, pipeline de déploiement et méthode de travail avec l'IA. |
 
-1. Installe les dépendances :
-   ```bash
-   npm install
-   ```
-2. Crée un projet sur Neon (région Europe, par exemple Frankfurt), puis copie sa chaîne de connexion (bouton **Connect**).
-3. Copie `.env.example` en `.env.local` et colle la chaîne dans `DATABASE_URL`. Mets n'importe quelle longue chaîne aléatoire dans `CRON_SECRET`.
-4. Crée les tables, puis charge les données de démo :
-   ```bash
-   npm run db:push
-   npm run db:seed
-   ```
-5. Lance le site :
-   ```bash
-   npm run dev
-   ```
-   Puis ouvre http://localhost:3000 (vitrine) et http://localhost:3000/regie (démo).
+## Stack technique
 
-La vitrine fonctionne sans base de données. Seules les pages `/regie` en ont besoin.
-
-Autres commandes :
-
-```bash
-npm test        # lance les tests
-npm run lint    # vérifie le code
-npm run build   # build de production
-```
-
-## Modifier le contenu
-
-Tout le texte de la vitrine est dans **`src/content/profile.ts`** : coordonnées, stack, projets, parcours, liens.
-Tu n'as pas besoin de toucher aux composants pour changer le contenu.
-
-Les couleurs et la mise en page sont dans **`src/app/globals.css`** (variables en haut du fichier, dont `--accent`).
-
-## À compléter avant la mise en ligne
-
-- [ ] Liens LinkedIn, GitHub et Malt dans `src/content/profile.ts` (actuellement `[URL ...]`).
-- [ ] CV en PDF : le déposer dans `public/` sous le nom `cv-thomas-vandecasteele.pdf`.
-- [ ] Captures des projets : les déposer dans `public/projets/` (ex. `th2.jpg`) et renseigner `image: "/projets/th2.jpg"` dans le projet correspondant. Ajouter `href` si le site est en ligne.
-- [ ] Vérifier avec chaque client qu'il accepte d'apparaître sur le portfolio.
-
-## Mettre en ligne sur Vercel
-
-1. Crée un dépôt GitHub et pousse le projet :
-   ```bash
-   git init
-   git add .
-   git commit -m "Vitrine du portfolio"
-   git branch -M main
-   git remote add origin https://github.com/<ton-compte>/portfolio.git
-   git push -u origin main
-   ```
-2. Sur https://vercel.com, connecte-toi avec GitHub, clique sur **Add New → Project** et importe le dépôt. Vercel détecte Next.js tout seul : clique sur **Deploy**.
-3. Dans **Settings → Environment Variables**, ajoute `DATABASE_URL` et `CRON_SECRET` (les mêmes valeurs que dans `.env.local`), puis redéploie.
-4. Chaque `git push` sur `main` redéploie le site automatiquement, et chaque pull request obtient une URL de prévisualisation.
-5. Optionnel : ajoute ton nom de domaine dans **Settings → Domains**.
+- **Front et serveur** : Next.js 16 (App Router), React 19, TypeScript
+- **Données** : PostgreSQL serverless sur Neon, Drizzle ORM
+- **Cartographie** : Leaflet et OpenStreetMap
+- **Qualité** : ESLint, tests unitaires avec le runner natif de Node (`node:test`)
+- **Livraison** : GitHub Actions (lint, tests, build), Vercel (préproduction par pull request, production depuis `main`), Vercel Cron
 
 ## La démo Régie
 
-- **Données** : tables `venues`, `equipment`, `technicians`, `events`, `event_equipment` et `event_technicians` (voir `src/lib/regie/schema.ts`).
-- **Disponibilité du matériel** : pour chaque ligne réservée, on retire du stock les quantités prises par les autres événements qui chevauchent la même période (`src/lib/regie/availability.ts`, fonctions pures et testables). Les données de démo contiennent volontairement un conflit : le festival et la conférence ont lieu le même jour et demandent ensemble 12 lyres pour 10 en stock.
-- **Trajets** : distance à vol d'oiseau depuis le dépôt (formule de haversine), corrigée d'un coefficient routier, et durée estimée (`src/lib/regie/geo.ts`). Une vraie API d'itinéraire pourra remplacer cette estimation plus tard.
-- **Actions** : cocher « préparé » sur une ligne de matériel et confirmer un technicien passent par des Server Actions (`src/lib/regie/actions.ts`).
-- **Remise à zéro** : chaque nuit à 3 h (UTC), Vercel Cron appelle `/api/reset-demo` (voir `vercel.json`), qui recharge les données. Les dates sont recalculées par rapport au jour même : les événements restent toujours « à venir ». Pour le faire à la main en local : `npm run db:seed`.
+Régie répond à un problème concret des prestataires événementiels : savoir si le matériel et les techniciens sont vraiment disponibles quand plusieurs événements se chevauchent.
 
-## Intégration continue
+- **Disponibilité du matériel** : pour chaque ligne réservée, l'application déduit du stock les quantités engagées sur les événements qui chevauchent la même période. Les données de démonstration contiennent volontairement un conflit (12 lyres demandées le même jour pour 10 en stock) pour montrer la détection.
+- **Trajets** : la distance depuis le dépôt est calculée avec la formule de haversine, corrigée d'un coefficient routier, et l'application en déduit une durée de trajet estimée. Les lieux sont affichés sur une carte.
+- **Actions** : marquer le matériel comme préparé et confirmer un technicien passent par des Server Actions. Il n'y a pas d'API séparée à maintenir.
+- **Remise à zéro quotidienne** : chaque nuit, une tâche planifiée recharge les données. Leurs dates sont recalculées à partir du jour même, donc la démo reste toujours à jour. Cette route est protégée par un secret.
 
-Le workflow `.github/workflows/ci.yml` lance le lint et le build à chaque push et chaque pull request.
-Il utilise `npm ci` : pense à **committer le fichier `package-lock.json`** créé par `npm install`.
+## Choix d'architecture
+
+- **Logique métier en fonctions pures** : les calculs de disponibilité et de trajet (`src/lib/regie/availability.ts`, `geo.ts`) ne dépendent pas de la base de données. Ils sont couverts par des tests unitaires qui s'exécutent en moins d'une seconde.
+- **Connexion à la base à la demande** : le build et la CI tournent sans base de données. La connexion ne s'ouvre qu'à la première requête.
+- **Driver HTTP Neon** : sur Vercel, il n'y a pas de pool de connexions à gérer.
+- **Contenu séparé du code** : les textes de la vitrine et des coulisses sont regroupés dans `src/content/`, ce qui évite de modifier les composants pour mettre à jour le contenu.
+
+## Intégration et déploiement continus
+
+Chaque push et chaque pull request déclenchent le workflow `.github/workflows/ci.yml`, qui enchaîne trois étapes :
+
+1. installation (`npm ci`) ;
+2. lint et tests ;
+3. build de production.
+
+Vercel crée une URL de prévisualisation pour chaque pull request et met en production à chaque fusion sur `main`.
+
+## Lancer le projet en local
+
+Prérequis : Node.js 20.9 ou plus récent et une base PostgreSQL sur [Neon](https://neon.tech) (l'offre gratuite suffit).
+
+```bash
+npm install
+cp .env.example .env.local   # renseigner DATABASE_URL et CRON_SECRET
+npm run db:push              # crée les tables
+npm run db:seed              # charge les données de démonstration
+npm run dev                  # http://localhost:3000
+```
+
+La vitrine fonctionne sans base de données : seules les pages `/regie` en ont besoin.
+
+| Commande | Rôle |
+| --- | --- |
+| `npm test` | Tests unitaires |
+| `npm run lint` | Analyse statique |
+| `npm run build` | Build de production |
 
 ## Structure
 
 ```
 src/
   app/
-    layout.tsx        polices, métadonnées SEO
-    globals.css       styles et variables de couleur
-    page.tsx          vitrine
-    regie/            démo Régie : tableau de bord, fiche événement, matériel, équipes
-    api/reset-demo/   remise à zéro nocturne de la démo
-    coulisses/page.tsx coulisses (provisoire)
-  components/         sections de la vitrine
-  components/regie/   écrans et carte de Régie
-  content/profile.ts  tout le contenu modifiable
-  lib/regie/          schéma, requêtes, actions, calculs de disponibilité et de trajet
-scripts/seed.ts       chargement des données de démo
+    page.tsx            vitrine
+    regie/              démo Régie : tableau de bord, fiche événement, matériel, équipes
+    coulisses/          architecture, pipeline, méthode
+    api/reset-demo/     remise à zéro planifiée de la démo
+  components/           composants de la vitrine
+  components/regie/     écrans et carte de Régie
+  content/              contenu éditorial (profil, coulisses)
+  lib/regie/            schéma, requêtes, actions, calculs métier et tests
+scripts/seed.ts         chargement des données de démonstration
 ```
